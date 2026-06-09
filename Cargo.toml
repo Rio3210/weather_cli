@@ -1,0 +1,17 @@
+[package]
+name = "weather_cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# HTTP client. "blocking" = synchronous requests (no async/await needed yet).
+# "json" = lets us call .json() to parse responses straight into our structs.
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+
+# serde = SERialize/DEserialize. The "derive" feature lets us put
+# #[derive(Deserialize)] on a struct so JSON maps into it automatically.
+serde = { version = "1", features = ["derive"] }
+
+# Loads key=value pairs from a .env file into the environment at startup,
+# so our secret API key stays out of the source code.
+dotenvy = "0.15"
